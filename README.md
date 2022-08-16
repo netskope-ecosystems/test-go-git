@@ -1,1 +1,1 @@
-# test-go-git
+# go-git
