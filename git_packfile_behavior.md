@@ -128,9 +128,9 @@ You can clone the `test-repo` and run `git cat-file -p xxxx` to see the hash's c
 	}
 	resp, err := se.UploadPack(context.Background(), req)
 ```
-We could get the first two commits with its object tree and we also could do the commit diff.
-But when we check the packfile content, we could find out actually we just retrieve everything in the repo except all the commits.
-The size of packfile is equivalent to `git clone --bare`, which is not scalable.
+We could get the first two commits with their object trees and we also could do the commit diff.
+But when we check the packfile content, we could find out we retrieve almost all blobs in the repo in order to build the correct tree for these two commits.
+So the size of packfile is equivalent to `git clone --bare`, which is not scalable.
     
 # Summary
 
@@ -138,6 +138,7 @@ While fetching data from git server through Git smart protocol, it tries to be s
 not on the client side.
 
 In conclusion, unless we maintain the client side's repo state correctly, we won't be able to get the commit diff correctly since the refs in packfile might refer to previous refs.
+An alternative is [Use DepthCommits to get the first two commits](#use-depthcommits-to-get-the-first-two-commits), but it's not scalable.
 
 The following objects' references are sharable:
 1. tree
