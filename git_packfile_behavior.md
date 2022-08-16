@@ -116,6 +116,21 @@ You can clone the `test-repo` and run `git cat-file -p xxxx` to see the hash's c
     ```
     Git smart protocol try to smart here, since client has already told the server it has the third commit. So the
     tree doesn't get returned along with the first commit.
+
+# Use DepthCommits to get the first two commits
+```go
+	req := packp.NewUploadPackRequest()
+	req.Wants = append(req.Wants, plumbing.NewHash("ffe0f78e53570091910c5d9aaf02f0e972860a56"))
+	req.Depth = packp.DepthCommits(2)
+	if err := req.Capabilities.Add(capability.Shallow); err != nil {
+		fmt.Println(err)
+		return
+	}
+	resp, err := se.UploadPack(context.Background(), req)
+```
+We could get the first two commits with its object tree and we also could do the commit diff.
+But when we check the packfile content, we could find out actually we just retrieve everything in the repo except all the commits.
+The size of packfile is equivalent to `git clone --bare`, which is not scalable.
     
 # Summary
 
