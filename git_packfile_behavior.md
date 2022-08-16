@@ -122,7 +122,7 @@ You can clone the `test-repo` and run `git cat-file -p xxxx` to see the hash's c
 While fetching data from git server through Git smart protocol, it tries to be smart and only returns the data that's
 not on the client side.
 
-In conclusion, it's likely we won't be able to get the commit diff correctly, unless we maintain the client side's repo state correctly.
+In conclusion, unless we maintain the client side's repo state correctly, we won't be able to get the commit diff correctly since the refs in packfile might refer to previous refs.
 
 The following objects' references are sharable:
 1. tree
