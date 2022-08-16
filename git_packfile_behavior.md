@@ -129,7 +129,9 @@ You can clone the `test-repo` and run `git cat-file -p xxxx` to see the hash's c
 	resp, err := se.UploadPack(context.Background(), req)
 ```
 We could get the first two commits with their object trees and we also could do the commit diff.
-But when we check the packfile content, we could find out we retrieve almost all blobs in the repo in order to build the correct tree for these two commits.
+
+But when we check the packfile content, we could find out we retrieve almost all blobs in the repo in order to build the correct tree for these two commits. Basically we're doing a shallow clone for the top two commits.
+
 So the size of packfile is equivalent to `git clone --bare`, which is not scalable.
     
 # Summary
